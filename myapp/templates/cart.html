@@ -1,0 +1,77 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+</head>
+
+<body>
+
+   <!-- cycle section start -->
+   {% if msg %}
+      <p style="color: blue; font-size: 15px;">{{msg}}</p>
+   {% endif %}
+
+    {% if carts %}
+
+        <section class="products-section">
+          <div class="container flex products-section-container">
+             <h1>My Cart</h1>
+
+             <div class="products-area flex">
+                {% for cart in carts %}
+                   <div class="product-box flex">
+                      <img src="{{cart.product.product_image.url}}" alt="Cycle Image" class="product-image">
+                      <h3>{{cart.product.product_name}}</h3>
+                      <h2>{{cart.product.product_price}} Rs</h2>
+                      <div class="flex" style="justify-content: space-between;">
+                         <a href="{% url 'remove_from_cart' pk=cart.product.pk %}" class="btn btn-danger">Remove</a>
+                         <form method="post" action="{% url 'change_quantity' %}">
+                            {% csrf_token %}
+                            <input type="hidden" value="{{cart.pk}}" name="cid">
+                            <input type="number" value="{{cart.product_quantity}}" min="1" max="10" name="product_quantity" onchange="this.form.submit();" style="margin-left: 20px;" class="change-quantity">
+                         </form>
+                      </div>
+                   </div>
+                {% endfor %}
+
+             </div>
+
+            <div class="bill-table flex">
+                    <h2>Total Items : {{total_items}}</h2>
+                    <h2>Grand Total : {{net_price}}</h2>
+            </div>
+
+              <form method="post">
+                 {% csrf_token %}
+                 <input type="hidden" id="net_price" name="amount" value="{{net_price}}">
+                 <button class="btn btn-primary" type="button" id="checkout-button">Proceed Checkout</button>
+              </form>
+          </div>
+
+      </section>
+
+        {% else %}
+            <div class="products_main_container">
+                <div class="products_container">
+                    <h1>No Product is added to Cart</h1>
+                </div>
+            </div>
+        {% endif %}
+
+
+
+   <!-- cycle section end -->
+
+</body>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script src="{% static 'js/app_1.js' %}"></script>
+
+</html>
+
+{% endblock %}

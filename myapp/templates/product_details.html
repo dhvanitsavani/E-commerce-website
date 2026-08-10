@@ -1,0 +1,44 @@
+{% extends 'header.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+</head>
+<body>
+
+   {% if msg %}
+      <p style="color: blue; font-size: 15px;">{{msg}}</p>
+   {% endif %}
+
+   <section class="products-section">
+          <div class="container flex products-section-container">
+             <h1>Product Available</h1>
+
+             <div class="products-area flex">
+               <div class="product-box flex">
+                  <img src="{{product.product_image.url}}" alt="Cycle Image" class="product-image">
+                  <h3>{{product.product_name}}</h3>
+                  <h2>{{product.product_price}} Rs</h2>
+                  <div>
+                    {% if cart_flag == True %}
+                        <a href="{% url 'remove_from_cart' pk=product.pk %}" class="btn btn-danger" style="margin: 0 5px;">Remove From Cart</a>
+                    {% else %}
+                        <a href="{% url 'add_to_cart' pk=product.pk %}" class="btn btn-success" style="margin: 0 5px;">Add to Cart</a>
+                    {% endif %}
+                    {% if wishlist_flag == True %}
+                        <a href="{% url 'remove_from_wishlist' pk=product.pk %}" class="btn btn-danger" style="margin: 0 5px;">Remove From Wishlist</a>
+                    {% else %}
+                        <a href="{% url 'add_to_wishlist' pk=product.pk %}" class="btn btn-primary" style="margin: 0 5px;">Add to Wishlist</a>
+                    {% endif %}
+                </div>
+               </div>
+             </div>
+        </div>
+    </section>
+
+</body>
+</html>
+
+{% endblock %}

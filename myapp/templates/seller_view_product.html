@@ -1,0 +1,46 @@
+{% extends 'seller_header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+
+    </style>
+</head>
+<body>
+    <!-- products section start -->
+
+    <section class="products-section">
+         <div class="container flex products-section-container">
+            <h1>My Products</h1>
+            <div style="width: 100%;">
+            <div class="category-menu-heading" id="category-menu-heading">Featured <i class="fa-solid fa-angle-down"></i> </div>
+            <div class="category-menu" id="category-menu" style="margin-left: 0; padding-left: 0;">
+               <div><a href="#">Men</div>
+               <div><a href="#">Women</div>
+               <div><a href="#">Kids</div>
+               <div><a href="#">Price, High to Low</div>
+               <div><a href="#">Price, Low to High</div>
+            </div>
+            </div>
+            <div class="products-area flex">
+               {% for product in products %}
+                  <div class="product-box flex">
+                     <img src="{{product.product_image.url}}" alt="Cycle Image" class="product-image">
+                     <h3>{{product.product_name}}</h3>
+                     <h2>{{product.product_price}} Rs</h2>
+                     <a href="{% url 'product_details' pk=product.pk %}" class="btn btn-primary">View Details</a>
+                  </div>
+               {% endfor %}
+
+            </div>
+         </div>
+      </section>
+
+      <!-- products section end -->
+</body>
+</html>
+
+{% endblock %}

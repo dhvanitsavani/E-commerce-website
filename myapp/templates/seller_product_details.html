@@ -1,0 +1,35 @@
+{% extends 'seller_header.html' %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+</head>
+<body>
+    {% if msg %}
+      <p style="color: blue; font-size: 15px;">{{msg}}</p>
+   {% endif %}
+
+   <section class="products-section">
+          <div class="container flex products-section-container">
+             <h1>Product Available</h1>
+
+             <div class="products-area flex">
+               <div class="product-box flex">
+                  <img src="{{product.product_image.url}}" alt="Cycle Image" class="product-image">
+                  <h3>{{product.product_name}}</h3>
+                  <h2>{{product.product_price}} Rs</h2>
+                  <div>
+                      <a href="{% url 'seller_edit_product' pk=product.pk %}" class="btn btn-primary" style="margin: 0 5px">Edit</a>
+                      <a href="{% url 'seller_delete_product' pk=product.pk %}" class="btn btn-danger" style="margin: 0 5px">Delete</a>
+                </div>
+               </div>
+             </div>
+        </div>
+    </section>
+
+</body>
+</html>
+
+{% endblock %}

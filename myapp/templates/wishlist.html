@@ -1,0 +1,43 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+</head>
+
+<body>
+
+   <!-- cycle section start -->
+   {% if msg %}
+      <p style="color: blue; font-size: 15px;">{{msg}}</p>
+   {% endif %}
+
+   <section class="products-section">
+          <div class="container flex products-section-container">
+             <h1>My Wishlists</h1>
+
+             <div class="products-area flex">
+                {% for wishlist in wishlists %}
+                   <div class="product-box flex">
+                      <img src="{{wishlist.product.product_image.url}}" alt="Cycle Image" class="product-image">
+                      <h3>{{wishlist.product.product_name}}</h3>
+                      <h2>{{wishlist.product.product_price}} Rs</h2>
+                      <a href="{% url 'remove_from_wishlist' pk=wishlist.product.pk %}"><img src="{% static 'images/cross_sign.jpg' %}" style="height: 30px; width: 30px"></a>
+                   </div>
+                {% endfor %}
+
+             </div>
+        </div>
+    </section>
+
+   <!-- cycle section end -->
+
+</body>
+
+</html>
+
+{% endblock %}

@@ -1,0 +1,151 @@
+.container{
+    max-width: 1480px;
+    margin-inline: auto;
+    padding: 20px;
+ }
+
+ .flex{
+    display: flex;
+    align-items: center;
+ }
+
+ /* categories dropdown menu section */
+ .category-menu-heading{
+    width: 21vw;
+    color: #fff;
+    background-color: #000;
+    font-size: 21px;
+    padding-block: 10px;
+    padding-inline: 40px;
+ }
+
+ .category-menu-heading:hover{
+    cursor: pointer;
+ }
+
+ .category-menu{
+    width: 21vw;
+    background-color: #999;
+    border-top: solid 3px #ccc;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-block: 20px 80px;
+    padding-inline: 10px;
+    position: absolute;
+    z-index: 9999;
+ }
+
+ .category-menu div{
+    width: 75%;
+    padding-block: 10px;
+    padding-left: 10px;
+    margin-inline: 40px;
+    transition: 0.2s ease-out;
+ }
+
+ .category-menu div:hover{
+    cursor: pointer;
+    background-color: #eee;
+ }
+
+ .category-menu a{
+    color: #000;
+    font-size: 18px;
+ }
+
+ /* products-section */
+ .products-section h1{
+    font-size: 45px;
+ }
+
+ .products-section-container{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+ }
+
+ .products-area{
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+ }
+
+ .product-box{
+    height: 370px;
+    width: calc(25% - 63px);
+    box-shadow: 0 10px 30px #666;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-block: 20px;
+    padding-inline: 40px;
+    margin-right: 60px;
+    margin-bottom: 60px;
+ }
+
+ .product-image{
+     height: 60%;
+     aspect-ratio: 1/1;
+     object-fit: cover;
+ }
+
+ .product-box .btn-primary:hover{
+    background-color: #005aee;
+ }
+
+.change-quantity{
+     height: 25px;
+     width: 45px;
+     margin-left: 10px;
+}
+
+.bill-table{
+    flex-direction: column;
+    gap: 30px;
+}
+
+            /* login section start */
+
+.login-section{
+        width: 100vw;
+        background-color: #fff;
+        display: none;
+        position: fixed;
+        bottom: 0;
+        z-index: 9999;
+     }
+
+     .login-section-container{
+        max-width: 30vw;
+        justify-content: space-between;
+     }
+
+     .login-section-container a{
+        font-size: 18px;
+        line-height: 0.75;
+     }
+
+     .login-section img{
+        height: 45px;
+        width: 45px;
+     }
+
+     .login-section #profile-picture{
+        height: 42px;
+        width: 42px;
+        border-radius: 50%;
+     }
+
+     .login-section #logout-button{
+        color: #007bff;
+        letter-spacing: 1px;
+     }
+
+     .login-section .login-buttons{
+        color: #007bff;
+        font-size: 21px;
+        letter-spacing: 1px;
+        margin-inline: 15%;
+     }
